@@ -1,0 +1,86 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp2.Pages.AddTaskPage"
+             xmlns:viewmodel="clr-namespace:MauiApp2.ViewModel"
+             xmlns:models="clr-namespace:MauiApp2.Models"
+             x:DataType="viewmodel:AddTaskViewModel"
+             BackgroundColor="#1E1E1E"
+             Title="Add Task">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20">
+
+            <!-- Header -->
+            <Label Text="➕ Add New Task"
+                   TextColor="White"
+                   FontAttributes="Bold"
+                   FontSize="26"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,20,0,10" />
+
+            <!-- Display Selected Project -->
+            <Frame BackgroundColor="#2A2A2A" 
+                   CornerRadius="12" 
+                   Padding="15" 
+                   Margin="0,0,0,15">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Project" 
+                           TextColor="LightGray" 
+                           FontAttributes="Bold" 
+                           FontSize="14"/>
+                    <Label Text="{Binding SelectedProject.Name}" 
+                           TextColor="White" 
+                           FontSize="18"
+                           FontAttributes="Bold"/>
+                    <Label Text="{Binding SelectedProject.Description}" 
+                           TextColor="LightGray" 
+                           FontSize="12"
+                           LineBreakMode="WordWrap"
+                           MaxLines="2"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Task Name -->
+            <Label Text="Task Name" TextColor="LightGray" FontAttributes="Bold" FontSize="14"/>
+            <Frame BackgroundColor="White" CornerRadius="12" Padding="10" Margin="0,0,0,15">
+                <Entry Placeholder="Enter task name" Text="{Binding Name}" />
+            </Frame>
+
+            <!-- Task Description -->
+            <Label Text="Task Description" TextColor="LightGray" FontAttributes="Bold" FontSize="14"/>
+            <Frame BackgroundColor="White" CornerRadius="12" Padding="10" Margin="0,0,0,15" HeightRequest="120">
+                <Editor Placeholder="Enter task description" AutoSize="TextChanges" Text="{Binding Description}" />
+            </Frame>
+
+            <!-- Assign User -->
+            <Label Text="Assign To (Optional)" TextColor="LightGray" FontAttributes="Bold" FontSize="14"/>
+            <Picker Title="Select user"
+                    ItemsSource="{Binding AvailableUsers}"
+                    ItemDisplayBinding="{Binding Name}"
+                    SelectedItem="{Binding AssignedUser}" />
+
+            <!-- Status -->
+            <Label Text="Status" TextColor="LightGray" FontAttributes="Bold" FontSize="14"/>
+            <Picker Title="Select status"
+                    ItemsSource="{Binding StatusOptions}"
+                    SelectedItem="{Binding Status}" />
+
+            <!-- Submit Button -->
+            <Button Text="Create Task"
+                    Command="{Binding CreateTaskCommand}"
+                    BackgroundColor="#4CAF50"
+                    TextColor="White"
+                    CornerRadius="10"
+                    HeightRequest="45"
+                    Margin="0,20,0,0" />
+
+            <!-- Cancel Button -->
+            <Button Text="Cancel"
+                    Command="{Binding CancelCommand}"
+                    BackgroundColor="Transparent"
+                    TextColor="LightGray"
+                    Margin="0,15,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

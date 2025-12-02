@@ -1,0 +1,47 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp2.Pages.LoginPage"
+             xmlns:viewmodel="clr-namespace:MauiApp2.ViewModel"
+             x:DataType="viewmodel:LoginViewModel"
+             BackgroundColor="#1E1E1E"
+             Shell.NavBarIsVisible="False">
+
+    <VerticalStackLayout Padding="20">
+
+        <Label Text="Welcome Back"
+               TextColor="White"
+               FontAttributes="Bold"
+               FontSize="30"
+               HorizontalTextAlignment="Center"
+               Margin="0,25,0,0" />
+
+        <Label Text="🔐 Please login to continue"
+               TextColor="DimGray"
+               FontAttributes="Bold"
+               FontSize="15"
+               HorizontalTextAlignment="Center"
+               Margin="0,0,0,60"/>
+
+        <Frame BackgroundColor="White" CornerRadius="12" Padding="10" Margin="0,0,0,10">
+            <Entry Placeholder="Email" Text="{Binding Email}" TextColor="Black" />
+        </Frame>
+
+        <Frame BackgroundColor="White" CornerRadius="12" Padding="10" Margin="0,0,0,20">
+            <Entry Placeholder="Password" IsPassword="True" Text="{Binding Password}" TextColor="Black" />
+        </Frame>
+
+        <Button Text="Login"
+                Command="{Binding LoginCommand}"
+                BackgroundColor="#4CAF50"
+                TextColor="White"
+                CornerRadius="10"
+                HeightRequest="45" />
+
+        <Button Text="Don't have an account? Register"
+                Command="{Binding NavigateToRegisterCommand}"
+                TextColor="LightGray"
+                BackgroundColor="Transparent"
+                Margin="0,20,0,0" />
+
+    </VerticalStackLayout>
+</ContentPage>
